@@ -1,15 +1,34 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
+import axios from 'axios';
+import { TailSpin } from "react-loader-spinner";
 
 const Feed = () => {
 
-    const [posts, setPosts] = useState([
+    const [posts, setPosts] = useState([])
+    const [loading, setLoading] = useState(true)
 
-        {
-            _id:1,
-            image:"https://plus.unsplash.com/premium_photo-1700391547500-1fff3d4b6234?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-            caption:"Beautiful scenery"
-        }
-    ])
+    useEffect(()=>{
+        axios.get("http://localhost:3000/post")
+        .then((res)=>{
+            setPosts(res.data.posts)
+        })
+        .catch((err)=>console.log(err))
+        .finally(()=>setLoading(false))
+    },[])
+
+    if(loading){
+        return (
+            <div className="spinner-container">
+            <TailSpin
+                height={50}
+                width={50}
+                color="#3498db"
+                visible={true}
+            />
+            </div>
+        )
+    }
+    
   return (
     <section className='feed-section'>
         {

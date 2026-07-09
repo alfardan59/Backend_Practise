@@ -85,3 +85,11 @@ html{
 .post-card h3{
   margin-bottom: 10px;
 }
+
+
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
